@@ -1,0 +1,64 @@
+rules:
+  - id: services-no-adapters
+    languages: [python]
+    severity: ERROR
+    message: Services depend on core.ports, not concrete adapters. Wire adapters in core/container.py.
+    paths:
+      include: ["**/app/services/**"]
+    pattern-either:
+      - patterns:
+          - pattern-either:
+              - pattern: import $MODULE
+              - pattern: from $MODULE import $NAME
+          - metavariable-regex:
+              metavariable: $MODULE
+              regex: ^(?:app\.adapters|\.+adapters)(?:\.|$)
+      - pattern: from app import adapters
+      - pattern: from .. import adapters
+
+  - id: services-no-vendor-sdks
+    languages: [python]
+    severity: ERROR
+    message: External HTTP and vendor SDK calls belong in adapters behind a core.ports interface.
+    paths:
+      include: ["**/app/services/**"]
+    patterns:
+      - pattern-either:
+          - pattern: import $MODULE
+          - pattern: from $MODULE import $NAME
+      - metavariable-regex:
+          metavariable: $MODULE
+          regex: ^(?:httpx2?|requests|aiohttp|openai|anthropic|boto3|botocore|stripe|google)(?:\.|$)
+
+  - id: services-no-transport-or-orm
+    languages: [python]
+    severity: ERROR
+    message: HTTP concerns belong in api; SQL and ORM access belong in repositories. Keep services domain-focused.
+    paths:
+      include: ["**/app/services/**"]
+    patterns:
+      - pattern-either:
+          - pattern: import $MODULE
+          - pattern: from $MODULE import $NAME
+      - metavariable-regex:
+          metavariable: $MODULE
+          regex: ^(?:fastapi|starlette|sqlalchemy|sqlmodel|app\.db\.session)(?:\.|$)
+
+  - id: no-inline-imports-outside-container
+    languages: [python]
+    severity: ERROR
+    message: Imports belong at module scope. Deliberate optional or heavy provider loads are allowed only in core/container.py.
+    paths:
+      include: ["**/app/**"]
+      exclude: ["**/app/core/container.py"]
+    patterns:
+      - pattern-either:
+          - pattern: import $MODULE
+          - pattern: from $MODULE import $NAME
+      - pattern-either:
+          - pattern-inside: |
+              def $FUNCTION(...):
+                  ...
+          - pattern-inside: |
+              async def $FUNCTION(...):
+                  ...

@@ -1,0 +1,143 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans:
+    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+:root {
+  --background: #f7f8fa;
+  --foreground: #1d293d;
+  --surface: #ffffff;
+  --muted: #526078;
+  --border: #dce2eb;
+  --primary: #2949b5;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+  button {
+    font: inherit;
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+  button:focus-visible {
+    outline: 3px solid #6d8fff;
+    outline-offset: 4px;
+  }
+}
+
+.workspace {
+  max-width: 1080px;
+  min-height: 100svh;
+  margin: auto;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+.welcome {
+  width: 100%;
+  max-width: 720px;
+  margin: auto;
+  padding: 6rem 0;
+}
+.eyebrow {
+  color: var(--primary);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+h1 {
+  margin: 1rem 0;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  font-weight: 650;
+}
+.description {
+  max-width: 36rem;
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+.connection-card {
+  margin-top: 3rem;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: 0 8px 28px #1d293d05;
+}
+.connection-card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+.connection-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+  font-size: 0.9rem;
+}
+.primary-button,
+.secondary-button {
+  min-height: 44px;
+  border-radius: 0.6rem;
+  padding: 0.7rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.primary-button {
+  flex-shrink: 0;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: white;
+}
+.secondary-button {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--foreground);
+}
+.secondary-button[aria-pressed='true'] {
+  background: #e8edff;
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.workspace[data-compact='true'] .connection-card {
+  padding: 1rem;
+  margin-top: 1.5rem;
+}
+footer {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 640px) {
+  .workspace {
+    padding: 1.25rem;
+  }
+  .welcome {
+    padding: 4rem 0;
+  }
+  .connection-card {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

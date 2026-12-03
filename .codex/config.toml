@@ -1,0 +1,4 @@
+[mcp_servers.playwright]
+enabled = false
+command = "npx"
+args = ["--yes", "@playwright/mcp@0.0.86"]

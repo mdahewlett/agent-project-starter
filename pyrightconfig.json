@@ -1,0 +1,8 @@
+{
+  "pythonVersion": "3.11",
+  "typeCheckingMode": "standard",
+  "include": ["scripts", "tests"],
+  "exclude": ["**/__pycache__", "**/node_modules"],
+  "venvPath": "backend",
+  "venv": ".venv"
+}

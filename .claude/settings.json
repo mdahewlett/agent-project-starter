@@ -1,0 +1,49 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -c \"from pathlib import Path; import runpy; p=Path.cwd().resolve(); r=next((d for d in (p,*p.parents) if (d/'scripts/agent-hooks/hook.py').is_file()),None); assert r is not None, 'Cannot locate scripts/agent-hooks/hook.py from this directory'; runpy.run_path(str(r/'scripts/agent-hooks/hook.py'),run_name='__main__')\" session-start",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -c \"from pathlib import Path; import runpy; p=Path.cwd().resolve(); r=next((d for d in (p,*p.parents) if (d/'scripts/agent-hooks/hook.py').is_file()),None); assert r is not None, 'Cannot locate scripts/agent-hooks/hook.py from this directory'; runpy.run_path(str(r/'scripts/agent-hooks/hook.py'),run_name='__main__')\" pre-tool",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -c \"from pathlib import Path; import runpy; p=Path.cwd().resolve(); r=next((d for d in (p,*p.parents) if (d/'scripts/agent-hooks/hook.py').is_file()),None); assert r is not None, 'Cannot locate scripts/agent-hooks/hook.py from this directory'; runpy.run_path(str(r/'scripts/agent-hooks/hook.py'),run_name='__main__')\" post-tool",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -c \"from pathlib import Path; import runpy; p=Path.cwd().resolve(); r=next((d for d in (p,*p.parents) if (d/'scripts/agent-hooks/hook.py').is_file()),None); assert r is not None, 'Cannot locate scripts/agent-hooks/hook.py from this directory'; runpy.run_path(str(r/'scripts/agent-hooks/hook.py'),run_name='__main__')\" stop",
+            "timeout": 900,
+            "statusMessage": "Formatting changes and checking types, tests, contracts, and architecture"
+          }
+        ]
+      }
+    ]
+  }
+}
